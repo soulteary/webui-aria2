@@ -1,7 +1,7 @@
-$flag-icon-css-path: "~flag-icon-css/flags";
+$flag-icons-path: "~flag-icon-css/flags";
 
 @import "~flag-icon-css/sass/variables";
-@import "~flag-icon-css/sass/flag-icon-base";
+@import "~flag-icon-css/sass/flag-icons-base";
 
 // Include only the required flags
 @include flag-icon(us);

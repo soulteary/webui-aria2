@@ -52,7 +52,7 @@ You can also try or use webui-aria2 in your LAN inside a Docker sandbox.
 Build the image
 
 ```bash
-sudo docker build -t yourname/webui-aria2 .
+sudo docker build -f docker/Dockerfile -t yourname/webui-aria2 .
 ```
 
 ..and run it! It will be available at: `http://localhost:9100`
@@ -70,7 +70,7 @@ This image contains both aria2 and webui-aria2.
 Build it (may take several hours due to the aria2 compilation process. Don't panic and grab a coffee).
 
 ```
-docker build -f Dockerfile.arm32v7 -t yourname/webui-aria2 .
+docker buildx build --platform linux/arm/v7 -f docker/Dockerfile -t yourname/webui-aria2 .
 ```
 
 This command will ends up building three images:

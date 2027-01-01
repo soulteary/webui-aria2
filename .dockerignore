@@ -8,4 +8,6 @@ LICENSE
 README.md
 directurl.md
 docker-compose.yml
+node_modules
+public
 dev-server.js

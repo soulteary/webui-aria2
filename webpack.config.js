@@ -3,7 +3,6 @@ const webpack = require("webpack");
 
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
-const CleanWebpackPlugin = require("clean-webpack-plugin");
 
 const BUILD_DIR = path.join(__dirname, "public");
 const APP_DIR = path.join(__dirname, "src", "js");
@@ -24,24 +23,17 @@ const config = {
       },
       {
         test: /\.svg$/,
-        use: [
-          {
-            loader: "file-loader",
-            options: {
-              name: "[name].[ext]",
-              outputPath: "flags/"
-            }
-          }
-        ]
+        type: "asset/resource",
+        generator: { filename: "flags/[name][ext]" }
       }
     ]
   },
   output: {
+    clean: true,
     path: BUILD_DIR,
     filename: "[name].js"
   },
   plugins: [
-    new CleanWebpackPlugin(["public"]),
     new webpack.ProvidePlugin({
       "window.jQuery": "jquery",
       jQuery: "jquery",
